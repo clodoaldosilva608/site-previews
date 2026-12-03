@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmaZap — Plano completo do aplicativo | Atendimento e Estoque pelo WhatsApp</title>
+<style>
+  :root{
+    --bg:#0a100c; --bg2:#0d1510; --card:#0f1712; --card2:#0c130f;
+    --line:rgba(52,211,153,.16); --line2:rgba(255,255,255,.07);
+    --txt:#e8f0ea; --mut:#9db3a5; --mut2:#7d9387;
+    --gr:#25d366; --em:#34d399; --em2:#10b981;
+    --wa:#25d366; --amb:#fbbf24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
+  .kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--em)}
+  .kick::before{content:"";width:22px;height:2px;background:var(--em);border-radius:2px}
+  h2{font-size:clamp(22px,4.6vw,30px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.2}
+  .lead{color:var(--mut);font-size:15.5px;max-width:640px}
+  section{padding:56px 0 8px}
+  .grad{background:linear-gradient(92deg,var(--gr),var(--em));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:64px 0 46px;
+    background:radial-gradient(900px 480px at 15% -8%,rgba(37,211,102,.16),transparent 60%),
+               radial-gradient(760px 420px at 92% 8%,rgba(16,185,129,.12),transparent 55%),
+               linear-gradient(180deg,#0c130e 0%,var(--bg) 78%)}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 44px,
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px) 0 0/44px 100%;
+    mask-image:radial-gradient(720px 420px at 50% 0%,#000 30%,transparent 80%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;gap:34px;grid-template-columns:1fr;align-items:center}
+  @media(min-width:820px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(52,211,153,.07);font-size:11.5px;font-weight:700;color:var(--em);letter-spacing:.04em}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+  .hero h1{font-size:clamp(38px,8vw,58px);font-weight:900;letter-spacing:-.035em;line-height:1.02;margin:16px 0 4px}
+  .hero .tag{font-size:clamp(16px,3.4vw,19px);font-weight:700;color:#d7e5db;margin-bottom:12px}
+  .hero p.sub{color:var(--mut);font-size:15.5px;max-width:520px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--card2);font-size:12.5px;font-weight:600;color:#cfe0d4}
+  .chip b{color:var(--em)}
+  .brand-note{margin-top:14px;font-size:12px;color:var(--mut2)}
+
+  /* LOGO */
+  .logo{display:inline-flex;align-items:center;gap:12px;margin-bottom:2px}
+  .logo .mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gr),var(--em2));box-shadow:0 10px 28px rgba(37,211,102,.35)}
+  .logo .mark svg{width:26px;height:26px;stroke:#04120a;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .logo .name{font-size:23px;font-weight:900;letter-spacing:-.02em}
+  .logo .name span{color:var(--gr)}
+
+  /* PHONE */
+  .phone{width:min(300px,86vw);margin:0 auto;border:9px solid #17231b;border-radius:38px;background:#0b120d;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;position:relative}
+  .phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:104px;height:20px;background:#17231b;border-radius:12px;z-index:3}
+  .phone .scr{padding:40px 10px 14px;display:flex;flex-direction:column;gap:9px;min-height:480px;background:
+    radial-gradient(300px 200px at 80% 0%,rgba(37,211,102,.08),transparent 60%),#0b120d}
+  .chat-top{display:flex;align-items:center;gap:9px;background:#101b14;border:1px solid var(--line2);border-radius:14px 14px 4px 4px;padding:9px 12px}
+  .chat-top .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1f8a4c,#25d366);display:grid;place-items:center;font-weight:900;color:#04120a;font-size:14px}
+  .chat-top .t{font-size:12.5px;font-weight:800}
+  .chat-top .s{font-size:10px;color:var(--em)}
+  .bub{max-width:88%;padding:9px 12px;border-radius:14px;font-size:12.8px;line-height:1.45}
+  .bub.out{align-self:flex-end;background:#0d3a22;border:1px solid rgba(37,211,102,.35);border-bottom-right-radius:4px}
+  .bub.in{align-self:flex-start;background:#131c16;border:1px solid var(--line2);border-bottom-left-radius:4px;color:#d5e3d8}
+  .bub .who{display:block;font-size:10px;font-weight:800;color:var(--em);margin-bottom:2px}
+  .bub .tm{display:block;text-align:right;font-size:9px;color:var(--mut2);margin-top:3px}
+  .chat-cap{text-align:center;font-size:12px;color:var(--mut2);margin-top:12px}
+
+  /* CARDS */
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:640px){.grid.g2{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid var(--line2);border-radius:18px;padding:20px;background:linear-gradient(180deg,var(--card),var(--card2))}
+  .card h3{font-size:16.5px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+  .card p{color:var(--mut);font-size:14px}
+  .card .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(52,211,153,.1);border:1px solid var(--line);margin-bottom:12px}
+  .card .ic svg{width:20px;height:20px;stroke:var(--em);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gr),var(--em2));color:#04120a;font-weight:900;font-size:13px;margin-bottom:12px}
+  .mod ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:13.8px}
+  .mod ul li{margin:5px 0}
+  .mod ul li b{color:#d9e8dc}
+
+  /* TELAS */
+  .screens{display:grid;gap:26px;grid-template-columns:1fr 1fr;max-width:720px;margin:26px auto 0}
+  @media(max-width:620px){.screens{grid-template-columns:1fr;max-width:340px}}
+  .shot{text-align:center}
+  .shot .cap{font-size:12.5px;font-weight:700;color:#cfe0d4;margin-top:12px}
+  .mini{width:100%;border:7px solid #17231b;border-radius:26px;background:#0b120d;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .mini .mhead{padding:11px 12px;background:#101b14;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:8px}
+  .mini .mhead .t{font-size:12px;font-weight:800}
+  .mini .mbody{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:210px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#111a14;border:1px solid var(--line2);border-radius:11px;padding:8px 10px}
+  .row .l{display:block;font-size:11.5px;font-weight:700;color:#d9e8dc}
+  .row .d{display:block;font-size:10px;color:var(--mut2);margin-top:1px}
+  .row .tagg{margin-top:4px}
+  .row > span:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+  .row .pr{font-size:11.5px;font-weight:900;color:var(--em);text-align:right}
+  .row .pr s{display:block;font-size:9.5px;color:var(--mut2);font-weight:500}
+  .tagg{display:inline-block;padding:3px 8px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.03em}
+  .tagg.pro{background:rgba(251,191,36,.14);color:var(--amb);border:1px solid rgba(251,191,36,.3)}
+  .tagg.gen{background:rgba(52,211,153,.12);color:var(--em);border:1px solid var(--line)}
+  .btn-x{margin-top:auto;text-align:center;padding:10px;border-radius:12px;background:linear-gradient(92deg,var(--gr),var(--em2));color:#04120a;font-weight:900;font-size:12.5px}
+  .btn-x.ghost{background:transparent;border:1px solid var(--line);color:var(--em)}
+  .pillset{display:flex;flex-wrap:wrap;gap:6px}
+  .pillset .p{padding:5px 10px;border-radius:999px;background:#111a14;border:1px solid var(--line2);font-size:10.5px;color:#cfe0d4;font-weight:600}
+  .pillset .p.on{border-color:var(--line);background:rgba(52,211,153,.1);color:var(--em)}
+  .mrow{display:flex;align-items:center;gap:9px;background:#111a14;border:1px solid var(--line2);border-radius:11px;padding:9px 10px}
+  .mrow .av2{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:12px;color:#04120a;background:linear-gradient(135deg,#1f8a4c,#25d366)}
+  .mrow .tt{display:block;font-size:11.5px;font-weight:800}
+  .mrow .dd{display:block;font-size:10px;color:var(--mut2)}
+  .mrow .st{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--em)}
+
+  /* STORY */
+  .story{border-left:2px solid var(--line);margin:26px 0 0 8px;padding-left:24px;display:flex;flex-direction:column;gap:20px}
+  .step{position:relative}
+  .step::before{content:"";position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 4px rgba(37,211,102,.15)}
+  .step .when{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--em)}
+  .step h3{font-size:15.5px;font-weight:800;margin:2px 0}
+  .step p{color:var(--mut);font-size:13.8px}
+
+  /* FASES */
+  .phase{border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,var(--card),var(--card2));padding:20px;margin-top:14px}
+  .phase .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .phase .fnum{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 10px;border-radius:9px;background:linear-gradient(135deg,var(--gr),var(--em2));color:#04120a;font-weight:900;font-size:13px}
+  .phase h3{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .phase .wk{margin-left:auto;font-size:11px;font-weight:800;color:var(--amb);border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.08);padding:4px 10px;border-radius:999px}
+  .phase p{color:var(--mut);font-size:14px}
+  .phase .res{margin-top:10px;font-size:13px;font-weight:700;color:var(--em)}
+
+  /* INVEST */
+  .invest{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(37,211,102,.07),var(--card2));padding:24px}
+  .invest ul{list-style:none;margin-top:16px}
+  .invest li{position:relative;margin:14px 0 0 30px;color:#d5e3d8;font-size:14.5px}
+  .invest li::before{content:"";position:absolute;left:-30px;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(52,211,153,.15);border:1px solid var(--line);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+    background-size:12px;background-repeat:no-repeat;background-position:center}
+
+  .note{border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.07);border-radius:14px;padding:14px 16px;font-size:13px;color:#e9dcb8;margin-top:16px}
+  .note b{color:var(--amb)}
+
+  /* APROVACAO */
+  .aprov{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--card),var(--card2));padding:24px;margin-top:14px}
+  .aprov ol{margin:10px 0 0;padding-left:20px;color:var(--mut);font-size:14.5px}
+  .aprov ol li{margin:8px 0}
+  .aprov ol b{color:#e2eee6}
+
+  footer{margin-top:60px;border-top:1px solid var(--line2);padding:26px 0 40px;text-align:center;color:var(--mut2);font-size:13px}
+  footer b{color:#cfe0d4}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span> PLANO COMPLETO &middot; FEITO SOB MEDIDA A PARTIR DA SUA IDEIA</span>
+      <div class="logo" style="margin-top:20px">
+        <span class="mark">
+          <svg viewBox="0 0 24 24"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6v-6z"/></svg>
+        </span>
+        <span class="name">Farma<span>Zap</span></span>
+      </div>
+      <h1>A farmácia <span class="grad">no seu bolso</span>.</h1>
+      <div class="tag">Atendimento pelo WhatsApp, estoque com leitura de código e clientes sempre avisados.</div>
+      <p class="sub">O aplicativo que você descreveu, transformado em plano: cadastre os produtos escaneando a caixa, vincule cada cliente aos produtos que ele usa e deixe o app avisar todo mundo automaticamente — toda semana ou no prazo que você escolher. E mesmo quando você não estiver na farmácia, o atendimento continua.</p>
+      <div class="chips">
+        <span class="chip"><b>Scan</b> OCR + QR Code</span>
+        <span class="chip"><b>Avisos</b> automáticos semanais</span>
+        <span class="chip"><b>Orçamento</b> compartilhado</span>
+      </div>
+      <p class="brand-note">FarmaZap é o nome sugerido — na aprovação você pode pedir qualquer mudança (nome, cores, mensagens).</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="chat-top">
+            <span class="av">A</span>
+            <span><span class="t">Ana Souza</span><br><span class="s">cliente &middot; recebendo campanha</span></span>
+          </div>
+          <div class="bub out"><span class="who">FarmaZap</span>Olá, Ana! Passando para avisar: o <b>Dipirona Genérico</b> que você usa está em promoção esta semana — <b>R$ 4,99</b> (antes R$ 6,90). Quer reservar o seu?<span class="tm">09:00</span></div>
+          <div class="bub in">Boa! Pode guardar 2 caixas para mim?<span class="tm">09:03</span></div>
+          <div class="bub out"><span class="who">FarmaZap</span>Reservado! Enviei seu pedido para a farmácia — seu colega já separa tudo. É só retirar.<span class="tm">09:03</span></div>
+          <div class="btn-x ghost">Campanha semanal enviada a 38 clientes</div>
+        </div>
+      </div>
+      <div class="chat-cap">Exemplo real da mensagem semanal que o app envia sozinho</div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEMA -->
+<section>
+  <div class="wrap">
+    <span class="kick">O ponto de partida</span>
+    <h2>Os 4 problemas que você <span class="grad">descreveu</span> — e o que cada um custa hoje</h2>
+    <p class="lead">Você atende clientes todos os dias na farmácia, com produtos de marca própria e genéricos em promoção constante. É um público que compra repetidamente — e hoje nada disso está organizado a seu favor.</p>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <h3>Avisos manuais, um por um</h3>
+        <p>Clientes que usam marca própria e genéricos precisam ser avisados das promoções à mão. Quando você lembra, o cliente já comprou em outro lugar.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7l-5-5-11 11v5h5l11-11zM11 4l5 5"/></svg></div>
+        <h3>Preço e estoque na cabeça</h3>
+        <p>Promoção muda, etiqueta troca, estoque entra e sai — e não existe uma lista real dos produtos e valores salva no seu controle.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Atendimento para quando você sai</h3>
+        <p>Você não está na farmácia e o cliente chama no WhatsApp pedindo preço ou para fazer um pedido — e o atendimento simplesmente para.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h13L19 12H6L4 5H2M6 12l-1 3h13M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg></div>
+        <h3>Orçamento perdido no meio do chat</h3>
+        <p>Lista passada de cabeça, pedido escrito no meio da conversa — e o colega que está na farmácia não sabe o que separar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCAO -->
+<section>
+  <div class="wrap">
+    <span class="kick">A solução</span>
+    <h2>Cinco módulos que <span class="grad">trabalham juntos</span></h2>
+    <p class="lead">Tudo o que você pediu, organizado em módulos com função clara. Nada de sistema genérico: cada módulo abaixo nasceu de uma frase sua.</p>
+
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card mod">
+        <span class="num">M1</span>
+        <h3>Estoque com leitura OCR + QR Code</h3>
+        <p>Cadastre o estoque inteiro escaneando a caixa — sem digitar nada além do preço.</p>
+        <ul>
+          <li><b>Aponte a câmera</b> para o produto: o app lê o código de barras / QR e o texto do rótulo (OCR)</li>
+          <li><b>Digite o valor</b> — produto cadastrado na hora</li>
+          <li>Já cadastrado? O scan <b>reconhece e atualiza</b> preço ou estoque em segundos</li>
+          <li>Marca a diferença entre <b>marca própria</b> e <b>genérico</b>, com preço normal e promocional</li>
+        </ul>
+      </div>
+      <div class="card mod">
+        <span class="num">M2</span>
+        <h3>Clientes vinculados aos produtos</h3>
+        <p>A base de clientes que faz o aviso chegar só para quem realmente usa o produto.</p>
+        <ul>
+          <li>Cadastro simples: <b>nome, WhatsApp e observações</b></li>
+          <li><b>Vínculo cliente–produto</b> (ex.: "Ana — Dipirona genérico + Vitamina C")</li>
+          <li>Enxergue <b>todos os clientes de um produto</b> e todos os produtos de cada cliente</li>
+          <li>Base viva: novos clientes cadastrados na frente da farmácia, em menos de 1 minuto</li>
+        </ul>
+      </div>
+      <div class="card mod">
+        <span class="num">M3</span>
+        <h3>Campanhas automáticas no WhatsApp</h3>
+        <p>O coração do app: o aviso sai sozinho, no ritmo que você determinar.</p>
+        <ul>
+          <li>Você define o ritmo: <b>toda semana</b> ou o prazo que escolher</li>
+          <li>O app monta a mensagem com <b>os produtos vinculados</b> que estão em promoção</li>
+          <li><b>Controle total</b>: revisar antes de enviar, limite diário, envio em horário agendado</li>
+          <li>Histórico completo: quem recebeu, quando e o quê</li>
+        </ul>
+      </div>
+      <div class="card mod">
+        <span class="num">M4</span>
+        <h3>Lista, carrinho e orçamento</h3>
+        <p>Do pedido falado ao orçamento organizado — com um botão de compartilhar.</p>
+        <ul>
+          <li>Monte o pedido do cliente: <b>lista → carrinho → orçamento</b> com valores</li>
+          <li><b>Compartilhar em 1 toque</b>: para o cliente ou para o colega da farmácia</li>
+          <li>O orçamento chega <b>bonito e organizado</b>: produtos, quantidades e total</li>
+          <li>Funciona com o estoque real: preço e promoção vêm do cadastro</li>
+        </ul>
+      </div>
+      <div class="card mod">
+        <span class="num">M5</span>
+        <h3>Venda entre colegas — atenda de qualquer lugar</h3>
+        <p>Você fora da farmácia? O atendimento não para.</p>
+        <ul>
+          <li>Monta o carrinho no app e <b>envia o orçamento ao colega</b> que está lá</li>
+          <li>O colega <b>confirma, separa e finaliza</b> com o cliente</li>
+          <li>Histórico no app: <b>quem atendeu, o que vendeu, qual valor</b></li>
+          <li>Você acompanha tudo pelo celular, de onde estiver</li>
+        </ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Funciona no celular, sem loja de aplicativos</h3>
+        <p>Entrega como <b style="color:#d9e8dc">PWA</b>: abre e instala direto no navegador (Android e iPhone), com ícone na tela inicial — atualizações são instantâneas, sem precisar publicar em loja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELAS -->
+<section>
+  <div class="wrap">
+    <span class="kick">Como fica</span>
+    <h2>As telas, <span class="grad">já desenhadas</span></h2>
+    <p class="lead">Prévia visual do app (design final refinado na Fase 1 com você testando de verdade).</p>
+    <div class="screens">
+      <div class="shot">
+        <div class="mini">
+          <div class="mhead"><span class="t">Estoque</span><span class="tagg pro" style="margin-left:auto">12 promoções</span></div>
+          <div class="mbody">
+            <div class="row"><span><span class="l">Dipirona 500mg</span><span class="tagg gen">Genérico</span></span><span class="pr">R$ 4,99<s>R$ 6,90</s></span></div>
+            <div class="row"><span><span class="l">Paracetamol 750mg</span><span class="tagg gen">Marca própria</span></span><span class="pr">R$ 7,49<s>R$ 9,90</s></span></div>
+            <div class="row"><span><span class="l">Vitamina C 1g</span><span class="tagg gen">Marca própria</span></span><span class="pr">R$ 12,90</span></div>
+            <div class="row"><span><span class="l">Omeprazol 20mg</span><span class="tagg gen">Genérico</span></span><span class="pr">R$ 8,90<s>R$ 11,50</s></span></div>
+            <div class="btn-x">Escanear caixa (OCR / QR)</div>
+          </div>
+        </div>
+        <div class="cap">Estoque com promoções e scan</div>
+      </div>
+      <div class="shot">
+        <div class="mini">
+          <div class="mhead"><span class="t">Cliente</span></div>
+          <div class="mbody">
+            <div class="mrow"><span class="av2">A</span><span><span class="tt">Ana Souza</span><br><span class="dd">(81) 9 8888-0000</span></span><span class="st">ativa</span></div>
+            <div style="font-size:10px;color:#7d9387;font-weight:800;letter-spacing:.08em;margin-top:4px">PRODUTOS QUE ELA USA</div>
+            <div class="pillset">
+              <span class="p on">Dipirona genérico</span>
+              <span class="p on">Vitamina C 1g</span>
+              <span class="p">Omeprazol</span>
+              <span class="p">+ vincular produto</span>
+            </div>
+            <div class="row"><span><span class="l">Campanha</span><span class="d">semanal &middot; sexta 09:00</span></span><span class="st">ligada</span></div>
+            <div class="btn-x ghost">Nova mensagem para Ana</div>
+          </div>
+        </div>
+        <div class="cap">Cliente com produtos vinculados</div>
+      </div>
+      <div class="shot">
+        <div class="mini">
+          <div class="mhead"><span class="t">Campanha</span></div>
+          <div class="mbody">
+            <div class="row"><span><span class="l">Frequência</span><span class="d">toda sexta-feira</span></span><span class="st">09:00</span></div>
+            <div class="row"><span><span class="l">Clientes desta campanha</span><span class="d">com produtos em promoção</span></span><span class="st">38</span></div>
+            <div class="row" style="flex-direction:column;align-items:stretch"><span class="l">Mensagem modelo</span><span class="d" style="font-size:10.5px;line-height:1.5">"Olá, [nome]! Os produtos que você usa estão em promoção: [lista com preços]. Quer reservar os seus?"</span></div>
+            <div class="btn-x">Revisar e enviar agora</div>
+          </div>
+        </div>
+        <div class="cap">Campanha semanal configurável</div>
+      </div>
+      <div class="shot">
+        <div class="mini">
+          <div class="mhead"><span class="t">Orçamento #1042</span></div>
+          <div class="mbody">
+            <div class="row"><span><span class="l">Dipirona 500mg &times;2</span></span><span class="pr">R$ 9,98</span></div>
+            <div class="row"><span><span class="l">Vitamina C 1g &times;1</span></span><span class="pr">R$ 12,90</span></div>
+            <div class="row"><span><span class="l">Omeprazol 20mg &times;1</span></span><span class="pr">R$ 8,90</span></div>
+            <div class="row"><span><span class="l">Total</span><span class="d">3 itens</span></span><span class="pr">R$ 31,78</span></div>
+            <div class="btn-x">Compartilhar com o colega da farmácia</div>
+          </div>
+        </div>
+        <div class="cap">Carrinho e orçamento compartilhável</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIA A DIA -->
+<section>
+  <div class="wrap">
+    <span class="kick">No ritmo real da farmácia</span>
+    <h2>Um dia com o <span class="grad">FarmaZap</span></h2>
+    <div class="story">
+      <div class="step">
+        <div class="when">Manhã &middot; na farmácia</div>
+        <h3>Promoção nova chegou</h3>
+        <p>Escaneia as caixas com a câmera, digita os valores — o estoque e as promoções da semana ficam atualizados em minutos.</p>
+      </div>
+      <div class="step">
+        <div class="when">Meio-dia &middot; balcão</div>
+        <h3>Cliente novo aparece</h3>
+        <p>Cadastro rápido no app e vínculo dos produtos que ele usa. A partir daí, ele entra na base dos avisos automáticos.</p>
+      </div>
+      <div class="step">
+        <div class="when">Sexta &middot; 09:00</div>
+        <h3>A campanha sai sozinha</h3>
+        <p>Cada cliente recebe a mensagem com os produtos dele em promoção. Você revisa antes se quiser — ou deixa no automático.</p>
+      </div>
+      <div class="step">
+        <div class="when">Qualquer hora &middot; de qualquer lugar</div>
+        <h3>Cliente chama com você fora da farmácia</h3>
+        <p>Monta o carrinho, gera o orçamento e compartilha com o colega que está lá. Ele separa, confirma e finaliza — histórico registrado no app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASES -->
+<section>
+  <div class="wrap">
+    <span class="kick">Plano de entrega</span>
+    <h2>Do papel ao app em <span class="grad">3 fases</span></h2>
+    <p class="lead">Cada fase entrega algo funcionando de verdade no seu dia — nada de esperar meses para ver resultado.</p>
+
+    <div class="phase">
+      <div class="top"><span class="fnum">F1</span><h3>Estoque no bolso</h3><span class="wk">semanas 1–2</span></div>
+      <p>Módulos M1 + M2: scan OCR/QR, cadastro e atualização de produtos, preços normal e promocional, base de clientes e vínculo cliente–produto, painel de estoque com promoções.</p>
+      <div class="res">Resultado: seu estoque inteiro salvo no celular, atualizável por escaneamento.</div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="fnum">F2</span><h3>Avisos automáticos</h3><span class="wk">semanas 3–4</span></div>
+      <p>Módulo M3: campanhas semanais (ou no prazo que definir) pelo WhatsApp, mensagem modelo editável, revisão antes do envio, limite diário, histórico completo e opt-out.</p>
+      <div class="res">Resultado: os clientes certos avisados na hora certa, sem esforço manual.</div>
+    </div>
+    <div class="phase">
+      <div class="top"><span class="fnum">F3</span><h3>Atendimento de qualquer lugar</h3><span class="wk">semanas 5–6</span></div>
+      <p>Módulos M4 + M5: lista, carrinho e orçamento com compartilhamento por WhatsApp, fluxo colega↔cliente e acompanhamento de vendas pelo app.</p>
+      <div class="res">Resultado: atendimento completo mesmo quando você não está na farmácia.</div>
+    </div>
+
+    <div class="note"><b>Como você acompanha:</b> cada fase vai para o mesmo portal de aprovação que te trouxe aqui — você testa a fase, aprova ou pede ajuste, e só então a próxima começa. Nada avança sem o seu ok.</div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section>
+  <div class="wrap">
+    <span class="kick">Investimento</span>
+    <h2>Simples, detalhado e <span class="grad">sem surpresas</span></h2>
+    <div class="invest">
+      <ul>
+        <li><b>Valor total passado pessoalmente</b> — no WhatsApp, com tudo detalhado por escrito antes de qualquer início (fases, prazos e o que está incluso).</li>
+        <li><b>Entrada de 50%</b> para reservar sua fila de produção e iniciar a Fase 1.</li>
+        <li><b>50% restantes na entrega final</b>, com o app inteiro funcionando e testado por você.</li>
+        <li><b>Até 3 rodadas de ajustes já inclusas</b> — nome, cores, textos e mensagens podem mudar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE PRECISO DE VOCE -->
+<section>
+  <div class="wrap">
+    <span class="kick">Para começar ainda mais rápido</span>
+    <h2>O que eu preciso <span class="grad">de você</span></h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h3>Fotos ou lista dos produtos</h3>
+        <p>Os produtos de marca própria e genéricos com os valores atuais (foto da tabela já resolve). Eu cadastro junto com você na Fase 1.</p>
+      </div>
+      <div class="card">
+        <h3>Aprovar a mensagem modelo</h3>
+        <p>Eu proponho o texto da mensagem semanal — você ajusta do jeito que soa natural para os seus clientes.</p>
+      </div>
+      <div class="card">
+        <h3>Dia e hora do disparo</h3>
+        <p>Me diga quando os clientes costumam estar livres (ex.: sexta às 9h ou sábado às 10h) e a campanha fica programada.</p>
+      </div>
+      <div class="card">
+        <h3>Definir os primeiros clientes</h3>
+        <p>Começamos com quem você já sabe que usa marca própria/genérico — resultado visível já na primeira semana da Fase 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANCA -->
+<section>
+  <div class="wrap">
+    <span class="kick">Segurança</span>
+    <h2>Dados dos clientes, <span class="grad">protegidos</span></h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h3>Só quem você cadastrar recebe</h3>
+        <p>Nenhum número entra na base por fora: clientes recebem avisos apenas se você cadastrá-los e vinculá-los a produtos.</p>
+      </div>
+      <div class="card">
+        <h3>Opt-out em 1 resposta</h3>
+        <p>O cliente pode pedir para parar de receber — o app interrompe os envios para ele imediatamente e registra o pedido (alinhado à LGPD).</p>
+      </div>
+      <div class="card">
+        <h3>Seus dados, seu controle</h3>
+        <p>Produtos, clientes e vendas ficam sob o seu controle — nada é compartilhado com terceiros nem usado para outros fins.</p>
+      </div>
+      <div class="card">
+        <h3>Ritmo saudável de envio</h3>
+        <p>Limite de envios por dia e horários comerciais embutidos de fábrica — a campanha nunca vira spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APROVACAO -->
+<section>
+  <div class="wrap">
+    <span class="kick">Próximo passo</span>
+    <h2>Como <span class="grad">aprovar</span> (ou pedir mudanças)</h2>
+    <div class="aprov">
+      <ol>
+        <li><b>Esta página é o plano completo</b> — a ideia que você me contou, organizada e pronta para virar produto.</li>
+        <li><b>A aprovação oficial acontece no portal</b> que enviei no WhatsApp (link clodoaldo.vercel.app/aprovar/…): lá existem dois botões — <b>Aprovar projeto</b> e <b>Pedir alteração</b>.</li>
+        <li>Pediu alteração? <b>Você escreve o que quer mudar</b> e eu corrijo — a mesma página passa a mostrar a versão nova. <b>Até 3 rodadas já inclusas.</b></li>
+        <li>Aprovou? <b>O WhatsApp abre sozinho com uma mensagem pronta</b> para me enviar — alinhamos a entrada de 50% e a produção da Fase 1 começa imediatamente.</li>
+      </ol>
+      <div class="note" style="margin-top:18px"><b>Prazo:</b> o acesso ao portal é exclusivo e fica aberto por <b>3 dias</b>. Dentro desse prazo você aprova ou pede ajuste a qualquer hora — e se precisar de mais tempo, é só me chamar que eu estendo.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Clodoaldo Silva</b> — Criador e Desenvolvedor Digital<br>
+    WhatsApp: (81) 92005-1068 &middot; Proposta elaborada sob medida a partir da sua ideia
+  </div>
+</footer>
+
+</body>
+</html>
